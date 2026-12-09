@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0b1120">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Tests C1">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Oposiciones C1.2003 Informática — Junta de Andalucía</title>
+    {% if not inline_css %}
+    <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ url_for('static', filename='icon-192.png') }}">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='icon-192.png') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}?v=3">
+    {% else %}
+    <style>{{ inline_css | safe }}</style>
+    {% endif %}
+</head>
+<body>
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <div class="brand">
+                <div class="brand-badge">C1</div>
+                <div>
+                    <h1>Oposiciones C1.2003 Informática</h1>
+                    <p id="connectionStatusText">Exámenes oficiales IAAP · Junta de Andalucía</p>
+                </div>
+            </div>
+            <nav class="tabs" id="mainTabs">
+                <button class="tab-btn active" data-tab="setup">Nuevo Test</button>
+                <button class="tab-btn hidden" id="activeTestTabBtn" data-tab="runner">Test en curso</button>
+                <button class="tab-btn" data-tab="history">Historial</button>
+                <button class="tab-btn" data-tab="bank">Banco Oficial</button>
+                <button class="tab-btn sync-btn" id="syncBtn" type="button" onclick="triggerManualSync()">🔄 Sincronizar</button>
+                <button class="tab-btn mobile-qr-btn" id="qrBtn" type="button" onclick="openMobileModal()">📱 Móvil / QR</button>
+                <button class="tab-btn install-pwa-btn" id="installAppBtn" type="button" onclick="openInstallModal()">📲 Instalar App</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <!-- Mobile QR Welcome / Install Banner (shown when opened on phone or from QR) -->
+        <section id="mobileInstallBanner" class="install-banner hidden">
+            <div class="install-banner-text">
+                <strong>🤖 Instala la App Android (.apk) y entrena incluso sin PC</strong>
+                <span>Incluye las 698 preguntas oficiales offline y sincroniza con el PC pulsando 🔄 Sincronizar o escaneando el QR.</span>
+            </div>
+            <div class="btn-row">
+                <button type="button" class="btn btn-emerald btn-sm" onclick="downloadAndroidApk()">📦 Descargar APK Android</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="openInstalledAndroidApp()">🔄 Abrir y Sincr. en App</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="openInstallModal()">Más opciones</button>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="dismissInstallBanner()">✕</button>
+            </div>
+        </section>
+
+        <!-- Global KPI Bar -->
+        <section class="kpi-grid" id="kpiStrip">
+            <div class="kpi-card">
+                <span class="kpi-label">Preguntas oficiales</span>
+                <strong class="kpi-value accent-emerald" id="kpiQuestions">—</strong>
+                <span class="kpi-sub" id="kpiExams">— exámenes oficiales IAAP</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Tests completados</span>
+                <strong class="kpi-value" id="kpiSessions">0</strong>
+                <span class="kpi-sub" id="kpiAnswered">0 preguntas respondidas</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Nota media</span>
+                <strong class="kpi-value accent-blue" id="kpiAvg">0.00 / 10</strong>
+                <span class="kpi-sub" id="kpiBest">Mejor nota: 0.00 / 10</span>
+            </div>
+            <div class="kpi-card">
+                <span class="kpi-label">Acierto global</span>
+                <strong class="kpi-value accent-amber" id="kpiAccuracy">0%</strong>
+                <span class="kpi-sub" id="kpiRatio">0 aciertos · 0 fallos</span>
+            </div>
+        </section>
+
+        <!-- TAB 1: SETUP / NEW TEST -->
+        <section id="tab-setup" class="tab-panel active">
+            <div class="section-head">
+                <h2>Elige modalidad de test</h2>
+                <p>Todas las preguntas se seleccionan al azar y se mezclan entre los exámenes oficiales seleccionados.</p>
+            </div>
+
+            <div class="mode-grid">
+                <article class="mode-card">
+                    <div class="mode-tag tag-emerald">Repaso rápido</div>
+                    <h3>Test Corto</h3>
+                    <p>15 preguntas aleatorias mezcladas de todos los exámenes oficiales. Ideal para sesiones diarias sin penalización.</p>
+                    <ul class="mode-specs">
+                        <li>15 preguntas al azar</li>
+                        <li>15 minutos sugeridos</li>
+                        <li>Sin penalización de fallos</li>
+                    </ul>
+                    <button class="btn btn-primary full-width" onclick="startQuickMode('corto')">Iniciar Test Corto</button>
+                </article>
+
+                <article class="mode-card">
+                    <div class="mode-tag tag-blue">Entrenamiento</div>
+                    <h3>Test Similar</h3>
+                    <p>50 preguntas aleatorias mezcladas entre convocatorias con penalización oficial y control de tiempo.</p>
+                    <ul class="mode-specs">
+                        <li>50 preguntas al azar</li>
+                        <li>60 minutos · Cronómetro</li>
+                        <li>Penalización oficial de fallos</li>
+                    </ul>
+                    <button class="btn btn-primary full-width" onclick="startQuickMode('similar')">Iniciar Test Similar</button>
+                </article>
+
+                <article class="mode-card featured">
+                    <div class="mode-tag tag-amber">Examen completo</div>
+                    <h3>Simulacro Oficial C1.2003</h3>
+                    <p>100 preguntas aleatorias mezcladas de todos los exámenes oficiales del IAAP, 120 minutos y corrección oficial.</p>
+                    <ul class="mode-specs">
+                        <li>100 preguntas al azar</li>
+                        <li>120 minutos · Cuenta atrás</li>
+                        <li>Penalización oficial (-1/3 en 4 opc., -1/2 en 3 opc.)</li>
+                    </ul>
+                    <button class="btn btn-emerald full-width" onclick="startQuickMode('simulacro')">Iniciar Simulacro (100 preg.)</button>
+                </article>
+            </div>
+
+            <!-- Custom Test Builder -->
+            <div class="card custom-builder">
+                <div class="card-header">
+                    <div>
+                        <h3>Configurador de Test Personalizado</h3>
+                        <p>Mezcla los exámenes que quieras, ajusta el número de preguntas y prioriza tus fallos anteriores.</p>
+                    </div>
+                    <div class="btn-row">
+                        <button class="btn btn-ghost btn-sm" type="button" onclick="toggleAllExams(true)">Marcar todos</button>
+                        <button class="btn btn-ghost btn-sm" type="button" onclick="toggleAllExams(false)">Desmarcar</button>
+                    </div>
+                </div>
+
+                <div class="exam-checkbox-grid" id="examCheckboxes"></div>
+
+                <div class="custom-controls">
+                    <label class="field">
+                        <span>Número de preguntas</span>
+                        <input type="number" id="customCount" min="5" max="200" value="30">
+                    </label>
+                    <label class="field">
+                        <span>Límite de tiempo (min, vacío = libre)</span>
+                        <input type="number" id="customMinutes" min="0" max="240" placeholder="Sin límite">
+                    </label>
+                    <label class="checkbox-field">
+                        <input type="checkbox" id="customPenalty" checked>
+                        <span>Aplicar penalización oficial por fallos</span>
+                    </label>
+                    <label class="checkbox-field">
+                        <input type="checkbox" id="customReserve" checked>
+                        <span>Incluir preguntas de reserva</span>
+                    </label>
+                    <label class="checkbox-field">
+                        <input type="checkbox" id="customPrioritize">
+                        <span>Priorizar preguntas falladas o no vistas</span>
+                    </label>
+                </div>
+
+                <div class="custom-footer">
+                    <span class="muted" id="selectedPoolInfo">Banco disponible: — preguntas</span>
+                    <button class="btn btn-primary" type="button" onclick="startCustomTest()">Comenzar Test Personalizado</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: ACTIVE TEST RUNNER / REVIEW -->
+        <section id="tab-runner" class="tab-panel">
+            <!-- Active Quiz View -->
+            <div id="quizActiveView" class="hidden">
+                <div class="runner-bar card">
+                    <div class="runner-meta">
+                        <strong id="runnerTitle">Test</strong>
+                        <span class="muted" id="runnerSubtitle"></span>
+                    </div>
+                    <div class="runner-stats">
+                        <span class="pill" id="runnerProgress">0 / 0 respondidas</span>
+                        <span class="pill timer-pill" id="runnerTimer">00:00</span>
+                        <button class="btn btn-emerald btn-sm" type="button" onclick="confirmSubmitTest()">Finalizar y corregir</button>
+                    </div>
+                </div>
+
+                <div class="runner-layout">
+                    <div class="question-stage card">
+                        <div class="q-header">
+                            <span class="q-badge" id="qNumberBadge">Pregunta 1 de 15</span>
+                            <span class="q-source" id="qSourceBadge"></span>
+                            <button class="btn btn-ghost btn-sm" type="button" id="flagBtn" onclick="toggleFlagCurrent()">⚑ Marcar dudosa</button>
+                        </div>
+
+                        <div id="qContextBox" class="context-box hidden"></div>
+                        <h3 class="q-text" id="qText"></h3>
+                        <div class="options-list" id="qOptions"></div>
+
+                        <div class="q-footer">
+                            <button class="btn btn-ghost" type="button" id="prevBtn" onclick="goQuestion(-1)">← Anterior</button>
+                            <button class="btn btn-ghost btn-sm" type="button" onclick="clearCurrentAnswer()">Dejar en blanco</button>
+                            <button class="btn btn-primary" type="button" id="nextBtn" onclick="goQuestion(1)">Siguiente →</button>
+                        </div>
+                    </div>
+
+                    <aside class="navigator card">
+                        <h4>Mapa de preguntas</h4>
+                        <div class="nav-grid" id="navGrid"></div>
+                        <div class="nav-legend">
+                            <span><i class="dot dot-answered"></i> Respondida</span>
+                            <span><i class="dot dot-flagged"></i> Dudosa</span>
+                            <span><i class="dot dot-blank"></i> Sin contestar</span>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+
+            <!-- Review / Result View -->
+            <div id="quizReviewView" class="hidden">
+                <div class="result-hero card">
+                    <div>
+                        <span class="mode-tag tag-emerald" id="reviewModeTag">Resultado</span>
+                        <h2 id="reviewTitle">Corrección del Test</h2>
+                        <p class="muted" id="reviewMeta"></p>
+                    </div>
+                    <div class="score-circle" id="reviewScoreBox">
+                        <span class="score-big" id="reviewScore10">0.00</span>
+                        <span class="score-sub">sobre 10</span>
+                    </div>
+                </div>
+
+                <div class="result-stats-row">
+                    <div class="mini-stat stat-ok"><span>Aciertos</span><strong id="resCorrect">0</strong></div>
+                    <div class="mini-stat stat-err"><span>Fallos</span><strong id="resWrong">0</strong></div>
+                    <div class="mini-stat stat-blank"><span>En blanco</span><strong id="resBlank">0</strong></div>
+                    <div class="mini-stat stat-info"><span>Puntuación neta</span><strong id="resRaw">0</strong></div>
+                    <div class="mini-stat stat-info"><span>Tiempo</span><strong id="resDuration">00:00</strong></div>
+                </div>
+
+                <div class="review-toolbar">
+                    <div class="filter-pills" id="reviewFilterPills">
+                        <button class="pill-btn active" onclick="setReviewFilter('all', this)">Todas</button>
+                        <button class="pill-btn" onclick="setReviewFilter('wrong', this)">Solo fallos</button>
+                        <button class="pill-btn" onclick="setReviewFilter('blank', this)">En blanco</button>
+                        <button class="pill-btn" onclick="setReviewFilter('correct', this)">Aciertos</button>
+                    </div>
+                    <div class="btn-row">
+                        <button class="btn btn-amber btn-sm hidden" id="retryFailedBtn" onclick="retryFailedQuestions()">Repetir solo los fallos</button>
+                        <button class="btn btn-primary btn-sm" onclick="switchTab('setup')">Nuevo Test</button>
+                    </div>
+                </div>
+
+                <div class="review-list" id="reviewList"></div>
+            </div>
+        </section>
+
+        <!-- TAB 3: HISTORY -->
+        <section id="tab-history" class="tab-panel">
+            <div class="section-head">
+                <div class="card-header" style="margin-bottom:0;">
+                    <div>
+                        <h2>Historial de tests realizados</h2>
+                        <p>Todos tus tests (hechos en el PC o en el móvil) se guardan y se fusionan al sincronizar.</p>
+                    </div>
+                    <button class="btn btn-emerald btn-sm" type="button" onclick="triggerManualSync()">🔄 Sincronizar ahora</button>
+                </div>
+            </div>
+
+            <div class="card" id="perExamStatsCard">
+                <h3>Rendimiento por convocatoria oficial</h3>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Examen Oficial</th>
+                                <th>Respondidas</th>
+                                <th>Aciertos</th>
+                                <th>% Acierto</th>
+                            </tr>
+                        </thead>
+                        <tbody id="perExamTbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Registro de sesiones</h3>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Origen</th>
+                                <th>Modalidad</th>
+                                <th>Exámenes</th>
+                                <th>Aciertos / Fallos / Blanco</th>
+                                <th>Nota (/10)</th>
+                                <th>Tiempo</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: OFFICIAL QUESTION BANK -->
+        <section id="tab-bank" class="tab-panel">
+            <div class="section-head">
+                <h2>Banco Oficial de Preguntas y Respuestas (IAAP C1.2003)</h2>
+                <p>Consulta, busca y verifica cualquiera de las preguntas oficiales extraídas de los PDFs de la Junta de Andalucía.</p>
+            </div>
+
+            <div class="card bank-toolbar">
+                <select id="bankExamFilter" onchange="loadBankPage(1)">
+                    <option value="">Todas las convocatorias (698 preguntas)</option>
+                </select>
+                <input type="search" id="bankSearchInput" placeholder="Buscar por palabra clave (ej: SQL, TCP, Ley 39/2015, DNS, Linux)..." oninput="debouncedBankSearch()">
+                <label class="checkbox-field">
+                    <input type="checkbox" id="bankShowAnswers" checked onchange="renderBankItems()">
+                    <span>Mostrar respuesta correcta</span>
+                </label>
+            </div>
+
+            <div class="bank-meta-row">
+                <span class="muted" id="bankCountLabel">—</span>
+                <div class="btn-row">
+                    <button class="btn btn-ghost btn-sm" id="bankPrevBtn" onclick="changeBankPage(-1)">← Anterior</button>
+                    <span class="muted" id="bankPageLabel">Página 1</span>
+                    <button class="btn btn-ghost btn-sm" id="bankNextBtn" onclick="changeBankPage(1)">Siguiente →</button>
+                </div>
+            </div>
+
+            <div id="bankList" class="review-list"></div>
+        </section>
+    </main>
+
+    <!-- Mobile / Phone QR & Sync Settings Modal -->
+    <div id="mobileModal" class="modal-backdrop hidden" onclick="if (event.target === this) closeMobileModal()">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mobileModalTitle">
+            <div class="modal-head">
+                <div>
+                    <h3 id="mobileModalTitle">Conectar y Sincronizar con el Móvil</h3>
+                    <p class="muted">Escanea el QR desde tu móvil para abrir la app, instalarla o sincronizar tus datos.</p>
+                </div>
+                <button type="button" class="modal-close" onclick="closeMobileModal()" aria-label="Cerrar">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="qr-box" id="mobileQrWrap">
+                    <img id="mobileQrImg" src="" alt="Código QR para abrir y sincronizar en el teléfono">
+                </div>
+                <div class="field">
+                    <span>Dirección del PC en Wi-Fi (para sincronización PC ↔ Móvil)</span>
+                    <div class="url-copy-row">
+                        <input type="text" id="mobileUrlInput" value="Cargando...">
+                        <button type="button" class="btn btn-primary btn-sm" onclick="savePcUrlAndSync()">Guardar y Sincr.</button>
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="copyMobileUrl()">Copiar</button>
+                    </div>
+                </div>
+                <div class="sync-status-box" id="syncStatusBox">
+                    Estado: comprobando conexión...
+                </div>
+                <ol class="mobile-steps">
+                    <li>Al escanear este QR en tu móvil se <strong>sincronizan automáticamente</strong> tus tests en ambos sentidos (PC ↔ Móvil).</li>
+                    <li>Pulsa <strong>📲 Instalar App</strong> en el móvil para instalarla en tu pantalla de inicio o descargar la versión 100% offline.</li>
+                    <li>Cuando vuelvas a abrir el programa en el PC, pulsa <strong>🔄 Sincronizar</strong> (o vuelve a escanear el QR) para actualizar ambos dispositivos.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- Install Mobile App Modal -->
+    <div id="installModal" class="modal-backdrop hidden" onclick="if (event.target === this) closeInstallModal()">
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+            <div class="modal-head">
+                <div>
+                    <h3 id="installModalTitle">📲 Instalar App en tu teléfono</h3>
+                    <p class="muted">Conserva todas tus preguntas (698) y todo tu historial actual para estudiar en cualquier parte.</p>
+                </div>
+                <button type="button" class="modal-close" onclick="closeInstallModal()" aria-label="Cerrar">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="install-option-card" style="border-color:rgba(16,185,129,0.45);">
+                    <strong>Opción 1 · Instalar App nativa Android (.apk) — Recomendado</strong>
+                    <p class="muted" style="margin:0.35rem 0 0.7rem;">
+                        Descarga e instala el archivo <strong>Oposiciones_C1_Informatica.apk</strong> en tu teléfono Android. Incluye las <strong>698 preguntas oficiales offline</strong>, guarda tu historial y sincroniza con el PC pulsando <strong>🔄 Sincronizar</strong> o escaneando el QR.
+                    </p>
+                    <div class="btn-row">
+                        <button type="button" class="btn btn-emerald full-width" onclick="downloadAndroidApk()">
+                            📦 Descargar e Instalar APK (.apk)
+                        </button>
+                        <button type="button" class="btn btn-ghost full-width" onclick="openInstalledAndroidApp()">
+                            🔄 Ya la tengo instalada: Abrir y Sincronizar con este PC
+                        </button>
+                    </div>
+                </div>
+
+                <div class="install-option-card">
+                    <strong>Opción 2 · iPhone / Pantalla de Inicio (PWA)</strong>
+                    <p class="muted" id="installPlatformHint" style="margin:0.35rem 0 0.7rem;"></p>
+                    <button type="button" class="btn btn-primary full-width hidden" id="nativeInstallBtn" onclick="promptInstallPwa()">
+                        📲 Instalar acceso directo (1 clic)
+                    </button>
+                </div>
+
+                <p class="muted" style="margin:0;font-size:0.76rem;">
+                    Al abrir el APK por primera vez con el PC encendido, pulsa <strong>🔄 Sincronizar</strong> (o usa el botón de arriba) para traer todos los tests que ya tenías en el PC.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    {% if offline_bootstrap_json %}
+    <script>window.__BOOTSTRAP_OFFLINE__ = {{ offline_bootstrap_json | safe }};</script>
+    {% endif %}
+
+    {% if not inline_js %}
+    <script src="{{ url_for('static', filename='app.js') }}?v=3"></script>
+    {% else %}
+    <script>{{ inline_js | safe }}</script>
+    {% endif %}
+</body>
+</html>

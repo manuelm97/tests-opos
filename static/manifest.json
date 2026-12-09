@@ -1,0 +1,25 @@
+{
+  "name": "Tests Oposiciones C1.2003 Informática",
+  "short_name": "Tests C1",
+  "description": "Exámenes oficiales C1.2003 Informática de la Junta de Andalucía (IAAP) con tests aleatorios e historial.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "icons": [
+    {
+      "src": "/static/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

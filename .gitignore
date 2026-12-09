@@ -1,0 +1,23 @@
+# Python & virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Local Android SDK & build intermediates
+.asdk/
+android_app/build/
+android_app/assets/index.html
+android_app/release.keystore
+
+# Local desktop browser profile & machine-specific shortcuts
+data/desktop_profile/
+*.lnk
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

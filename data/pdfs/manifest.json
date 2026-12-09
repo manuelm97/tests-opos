@@ -1,0 +1,218 @@
+[
+  {
+    "code": "OEP2024_PI",
+    "title": "OEP 2024 - Promoción Interna (Ejercicio Único)",
+    "year": 2024,
+    "turn": "Promoción Interna",
+    "exercise_type": "Ejercicio Único",
+    "source_page": "https://www.juntadeandalucia.es/organismos/iaap/areas/empleo-publico/cuestionarios/detalle/13399.html",
+    "questionnaire_url": "https://www.juntadeandalucia.es/sites/default/files/2025-09/Cuestionario_caratula.pdf",
+    "key_urls": [
+      [
+        "general",
+        "https://www.juntadeandalucia.es/sites/default/files/2025-09/C1.2003_Plantilla%28F%29%20%281%29.pdf"
+      ]
+    ],
+    "questionnaire_file": "C:\\wamp64\\www\\oposiciones_c1_informatica\\data\\pdfs\\OEP2024_PI_cuestionario.pdf",
+    "key_files": [
+      {
+        "label": "general",
+        "url": "https://www.juntadeandalucia.es/sites/default/files/2025-09/C1.2003_Plantilla%28F%29%20%281%29.pdf",
+        "file": "C:\\wamp64\\www\\oposiciones_c1_informatica\\data\\pdfs\\OEP2024_PI_plantilla_general.pdf"
+      }
+    ]
+  },
+  {
+    "code": "OEP2023_PI",
+    "title": "OEP 2023 - Promoción Interna (Ejercicio Único)",
+    "year": 2023,
+    "turn": "Promoción Interna",
+    "exercise_type": "Ejercicio Único",
+    "source_page": "https://www.juntadeandalucia.es/organismos/iaap/areas/empleo-publico/cuestionarios/detalle/13399.html",
+    "questionnaire_url": "https://www.juntadeandalucia.es/sites/default/files/2024-09/C1_2003_Examen%20con%20car%C3%A1tula.pdf",
+    "key_urls": [
+      [
+        "general",
+        "https://www.juntadeandalucia.es/sites/default/files/2024-09/C1.2003_Plantilla_Firmado.pdf"
+      ]
+    ],
+    "questionnaire_file": "C:\\wamp64\\www\\oposiciones_c1_informatica\\data\\pdfs\\OEP2023_PI_cuestionario.pdf",
+    "key_files": [
+      {
+        "label": "general",
+        "url": "https://www.juntadeandalucia.es/sites/default/files/2024-09/C1.2003_Plantilla_Firmado.pdf",
+        "file": "C:\\wamp64\\www\\oposiciones_c1_informatica\\data\\pdfs\\OEP2023_PI_plantilla_general.pdf"
+      }
+    ]
+  },
+  {
+    "code": "OEP2023_LIBRE",
+    "title": "OEP 2023 - Acceso Libre (Ejercicio Único)",
+    "year": 2023,
+    "turn": "Acceso Libre",
+    "exercise_type": "Ejercicio Único",
+    "source_page": "https://www.juntadeandalucia.es/organismos/iaap/areas/empleo-publico/cuestionarios/detalle/13399.html",
+    "questionnaire_url": "https://www.juntadeandalucia.es/sites/default/files/2025-03/L2C12003_CaratulaYCuestionario.pdf",
+    "key_urls": [
+      [
+        "general",
+        "https://www.juntadeandalucia.es/sites/default/files/2025-02/Plantilla%20C12003_F_%28F%29.pdf"
+      ]
+    ],
+    "questionnaire_file": "C:\\wamp64\\www\\oposiciones_c1_informatica\\data\\pdfs\\OEP2023_LIBRE_cuestionario.pdf",
+    "key_files": [
+      {
+        "label": "general",
+        "url": "https://www.juntadeandalucia.es/sites/default/files/2025-02/Plantilla%20C12003_F_%28F%29.pdf",
+        "file": "C:\\wamp64\\www\\oposiciones_c1_informatica\\data\\pdfs\\OEP2023_LIBRE_plantilla_general.pdf"
+      }
+    ]
+  },
+  {
+    "code": "OEP2021_PI",
+    "title": "OEP 2021 - Promoción Interna (Ejercicio Único)",
+    "year": 2021,
+    "turn": "Promoción Interna",
+    "exercise_type": "Ejercicio Único",
+    "source_page": "https://www.juntadeandalucia.es/organismos/iaap/areas/empleo-publico/cuestionarios/detalle/13399.html",
+    "questionnaire_url": "https://www.juntadeandalucia.es/sites/default/files/2024-06/163945.pdf",
+    "key_urls": [
+      [
+        "general",
+        "https://www.juntadeandalucia.es/sites/default/files/2024-06/163949.pdf"
+      ]
+    ],
+    "questionnaire_file": "C:\\wamp64\\www\\oposiciones_c1_informatica\\data\\pdfs\\OEP2021_PI_cuestionario.pdf",
+    "key_files": [
+      {
+        "label": "general",
+        "url": "https://www.juntadeandalucia.es/sites/default/files/2024-06/163949.pdf",
+        "file": "C:\\wamp64\\www\\oposiciones_c1_informatica\\data\\pdfs\\OEP2021_PI_plantilla_general.pdf"
+      }
+    ]
+  },
+  {
+    "code": "OEP2019_ESTAB_EJ1",
+    "title": "OEP 2019 - Libre Estabilización (1º Ejercicio)",
+    "year": 2019,
+    "turn": "Libre (Estabilización)",
+    "exercise_type": "1º Ejercicio",
+    "source_page": "https://www.juntadeandalucia.es/organismos/iaap/areas/empleo-publico/cuestionarios/detalle/13399.html",
+    "questionnaire_url": "https://www.juntadeandalucia.es/sites/default/files/2024-06/146125.pdf",
+    "key_urls": [
+      [
+        "general",
+        "https://www.juntadeandalucia.es/sites/default/files/2024-06/146129.pdf"
+      ]
+    ],
+    "questionnaire_file": "C:\\wamp64\\www\\oposiciones_c1_informatica\\data\\pdfs\\OEP2019_ESTAB_EJ1_cuestionario.pdf",
+    "key_files": [
+      {
+        "label": "general",
+        "url": "https://www.juntadeandalucia.es/sites/default/files/2024-06/146129.pdf",
+        "file": "C:\\wamp64\\www\\oposiciones_c1_informatica\\data\\pdfs\\OEP2019_ESTAB_EJ1_plantilla_general.pdf"
+      }
+    ]
+  },
+  {
+    "code": "OEP2019_ESTAB_EJ1_EXTRA",
+    "title": "OEP 2019 - Libre Estabilización (1º Ejercicio Extraordinario)",
+    "year": 2019,
+    "turn": "Libre (Estabilización)",
+    "exercise_type": "1º Ejercicio Extraordinario",
+    "source_page": "https://www.juntadeandalucia.es/organismos/iaap/areas/empleo-publico/cuestionarios/detalle/13399.html",
+    "questionnaire_url": "https://www.juntadeandalucia.es/sites/default/files/2024-06/148303.pdf",
+    "key_urls": [
+      [
+        "general",
+        "https://www.juntadeandalucia.es/sites/default/files/2024-06/148307.pdf"
+      ]
+    ],
+    "questionnaire_file": "C:\\wamp64\\www\\oposiciones_c1_informatica\\data\\pdfs\\OEP2019_ESTAB_EJ1_EXTRA_cuestionario.pdf",
+    "key_files": [
+      {
+        "label": "general",
+        "url": "https://www.juntadeandalucia.es/sites/default/files/2024-06/148307.pdf",
+        "file": "C:\\wamp64\\www\\oposiciones_c1_informatica\\data\\pdfs\\OEP2019_ESTAB_EJ1_EXTRA_plantilla_general.pdf"
+      }
+    ]
+  },
+  {
+    "code": "OEP2019_ESTAB_EJ2",
+    "title": "OEP 2019 - Libre Estabilización (2º Ejercicio - Casos Prácticos A y B)",
+    "year": 2019,
+    "turn": "Libre (Estabilización)",
+    "exercise_type": "2º Ejercicio (Casos Prácticos)",
+    "source_page": "https://www.juntadeandalucia.es/organismos/iaap/areas/empleo-publico/cuestionarios/detalle/13399.html",
+    "questionnaire_url": "https://www.juntadeandalucia.es/sites/default/files/2024-06/149891.pdf",
+    "key_urls": [
+      [
+        "caso_a",
+        "https://www.juntadeandalucia.es/sites/default/files/2024-06/149895.pdf"
+      ],
+      [
+        "caso_b",
+        "https://www.juntadeandalucia.es/sites/default/files/2024-06/149899.pdf"
+      ]
+    ],
+    "questionnaire_file": "C:\\wamp64\\www\\oposiciones_c1_informatica\\data\\pdfs\\OEP2019_ESTAB_EJ2_cuestionario.pdf",
+    "key_files": [
+      {
+        "label": "caso_a",
+        "url": "https://www.juntadeandalucia.es/sites/default/files/2024-06/149895.pdf",
+        "file": "C:\\wamp64\\www\\oposiciones_c1_informatica\\data\\pdfs\\OEP2019_ESTAB_EJ2_plantilla_caso_a.pdf"
+      },
+      {
+        "label": "caso_b",
+        "url": "https://www.juntadeandalucia.es/sites/default/files/2024-06/149899.pdf",
+        "file": "C:\\wamp64\\www\\oposiciones_c1_informatica\\data\\pdfs\\OEP2019_ESTAB_EJ2_plantilla_caso_b.pdf"
+      }
+    ]
+  },
+  {
+    "code": "OEP2018_PI",
+    "title": "OEP 2018 - Promoción Interna (Ejercicio Único)",
+    "year": 2018,
+    "turn": "Promoción Interna",
+    "exercise_type": "Ejercicio Único",
+    "source_page": "https://www.juntadeandalucia.es/organismos/iaap/areas/empleo-publico/cuestionarios/detalle/13399.html",
+    "questionnaire_url": "https://www.juntadeandalucia.es/sites/default/files/2024-06/132505.pdf",
+    "key_urls": [
+      [
+        "general",
+        "https://www.juntadeandalucia.es/sites/default/files/2024-06/132509.pdf"
+      ]
+    ],
+    "questionnaire_file": "C:\\wamp64\\www\\oposiciones_c1_informatica\\data\\pdfs\\OEP2018_PI_cuestionario.pdf",
+    "key_files": [
+      {
+        "label": "general",
+        "url": "https://www.juntadeandalucia.es/sites/default/files/2024-06/132509.pdf",
+        "file": "C:\\wamp64\\www\\oposiciones_c1_informatica\\data\\pdfs\\OEP2018_PI_plantilla_general.pdf"
+      }
+    ]
+  },
+  {
+    "code": "OEP2016_PI",
+    "title": "OEP 2016 - Promoción Interna (Ejercicio Único)",
+    "year": 2016,
+    "turn": "Promoción Interna",
+    "exercise_type": "Ejercicio Único",
+    "source_page": "https://www.juntadeandalucia.es/organismos/iaap/areas/empleo-publico/cuestionarios/detalle/13399.html",
+    "questionnaire_url": "https://www.juntadeandalucia.es/sites/default/files/2024-06/112615.pdf",
+    "key_urls": [
+      [
+        "general",
+        "https://www.juntadeandalucia.es/sites/default/files/2024-06/112619.pdf"
+      ]
+    ],
+    "questionnaire_file": "C:\\wamp64\\www\\oposiciones_c1_informatica\\data\\pdfs\\OEP2016_PI_cuestionario.pdf",
+    "key_files": [
+      {
+        "label": "general",
+        "url": "https://www.juntadeandalucia.es/sites/default/files/2024-06/112619.pdf",
+        "file": "C:\\wamp64\\www\\oposiciones_c1_informatica\\data\\pdfs\\OEP2016_PI_plantilla_general.pdf"
+      }
+    ]
+  }
+]
